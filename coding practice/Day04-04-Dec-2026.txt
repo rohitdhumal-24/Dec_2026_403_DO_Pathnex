@@ -1,0 +1,103 @@
+Day 04 — Basic CI/CD Concepts with Jenkins & GitLab
+
+
+🔹 Jenkinsfile — Basic CI Pipeline
+pipeline {
+  agent any
+    stages {
+         stage('Build') {
+            steps {
+                echo 'Building project'
+            }
+         }
+         stage('Test') {
+            steps {
+                echo 'Running Test'
+            }
+         }
+         stage('Deploy'){
+           steps {
+               echo 'Deploying application'
+           }
+         }
+    }
+}
+
+
+🔹 GitLab CI/CD — Basic Pipeline
+stages:
+ - build
+ - test
+ - deploy
+
+build:
+  stage: build
+  script:
+    - echo 'Building Project'
+
+test:
+  stage: test
+  script:
+    - echo 'Running Tests'
+
+deploy:
+  stage: build
+  script:
+    - echo 'Deploying'    
+
+
+🔹 Ansible — Install and Configure Nginx
+- name: Install and configure nginx
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install nginx
+      yum
+        name: nginx
+        state: present
+    - name: configure nginx
+      template:
+        src: nginx.config.j2
+        dest: /etcd/nginx/nginx.conf 
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes       
+
+
+🔹 Terraform — EC2 with Security Group
+resource "aws_security_group" "example" {
+  name        = "example_security_group"
+  description = "Allow SSH and HTTP" 
+   ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+   }
+
+   ingress {
+    from_port = 80
+    to_port   = 80
+    protocol  = "tcp"
+    cidr_block = ["0.0.0.0/0"]
+   }
+
+   ingress {
+    from_port = 0
+    to_port   = 0
+    protocol  = "-1"
+    cidr_block = ["0.0.0.0/0"]
+   }
+}
+
+
+🔹 Docker
+FROM ubuntu:22.04
+RUN apt update && install apache2 -yes
+RUN echo "Helllo pathnex" > /var/www/html/index.html
+CMD ["apachectl", "-D", "FOREGROUND"]
+
+# Bash Real Path
+/var/www/html
